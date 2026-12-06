@@ -13,3 +13,4 @@ export const tiktokVideos = [
   '7639750267608714516',
   '7633398330848120085',
 ]
+export const INSTAGRAM_PROFILE = 'https://www.instagram.com/elevenbsite/'

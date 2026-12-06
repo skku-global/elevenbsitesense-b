@@ -1,4 +1,4 @@
-import { TIKTOK_PROFILE } from './tiktok.js'
+import { TIKTOK_PROFILE, INSTAGRAM_PROFILE } from './tiktok.js'
 
 // Company-approved identity, content, and contact details.
 // Phone numbers retain their local display format and international link format.
@@ -51,7 +51,7 @@ export const company = {
   ],
   serviceArea: 'Across Nigeria, including Lagos, Ibadan and Abuja.',
   serviceCities: ['Lagos', 'Ibadan', 'Abuja'],
-  socialLinks: [TIKTOK_PROFILE],
+  socialLinks: [TIKTOK_PROFILE, INSTAGRAM_PROFILE],
   // Confirmed by the owner (Dec 2026).
   openingHours: [
     { label: 'Mon–Sat', display: '8:00am–6:00pm', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '18:00' },

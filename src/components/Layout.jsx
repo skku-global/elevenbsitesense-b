@@ -4,7 +4,7 @@ import { GalleryProvider } from './GalleryModal.jsx'
 import { Icon } from './Visuals.jsx'
 import { BRAND, LEGAL, RC, ADDR, EMAIL, PHONES, WA, POOL, OTHER, bySlug } from '../data/site.js'
 import { quotePath } from '../data/serviceOptions.js'
-import { TIKTOK_PROFILE } from '../data/tiktok.js'
+import { TIKTOK_PROFILE, INSTAGRAM_PROFILE } from '../data/tiktok.js'
 
 const NAV = [
   ['/', 'Home'],
@@ -131,6 +131,7 @@ export default function Layout() {
                 <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
                 <li>{ADDR}, Nigeria.</li>
                 <li><a href={TIKTOK_PROFILE} target="_blank" rel="noopener noreferrer">TikTok: @elevenbsitesense</a></li>
+                <li><a href={INSTAGRAM_PROFILE} target="_blank" rel="noopener noreferrer">Instagram: @elevenbsite</a></li>
               </ul>
             </div>
           </div>
