@@ -99,7 +99,15 @@ export default function Contact() {
             ))}
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
             <li>{ADDR}</li>
+            {company.openingHours.length > 0 && <li>Open {company.openingHours.map(([d, o, c]) => `${d} ${o}–${c}`).join(' · ')}</li>}
           </ul>
+          <a className="btn o directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`} target="_blank" rel="noopener noreferrer">Get directions</a>
+        </div>
+      </div></section>
+      <section className="map-section"><div className="w">
+        <h2>Find our office</h2>
+        <div className="map-frame">
+          <iframe title={`Map of the ${BRAND} office in Ibadan`} src={`https://www.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         </div>
       </div></section>
     </>

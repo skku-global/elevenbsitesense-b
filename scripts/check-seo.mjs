@@ -7,7 +7,7 @@ import { content } from '../src/data/content.js'
 import { company } from '../src/data/company.js'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
-const routes = ['', 'services', 'projects', 'faq', 'build-from-abroad', 'contact', ...content.services.map((service) => service.slug)]
+const routes = ['', 'services', 'projects', 'faq', 'build-from-abroad', 'contact', 'about', 'privacy-policy', ...content.services.map((service) => service.slug)]
 const htmlFiles = readdirSync(dist, { recursive: true }).filter((file) => file.endsWith('index.html'))
 assert.equal(htmlFiles.length, routes.length + 1, 'Public pages and owner sign-in must each pre-render once')
 const admin = new JSDOM(readFileSync(join(dist, 'admin', 'index.html'), 'utf8'))

@@ -36,7 +36,7 @@ export const company = {
   get address() { return this.addressLines.join('\n') },
   descriptionShort: 'Swimming pool construction, maintenance, repairs and waterfall features, with building and finishing services across Nigeria.',
   description: [
-    `${registeredName} is a dynamic and reliable general building contractor dedicated to exceptional construction and finishing services. With expertise across residential, commercial, and specialised projects, we bring practical skill and considered design to the task of turning ideas into reality.`,
+    `${registeredName} is a dynamic and reliable general building contractor dedicated to exceptional construction and finishing services. Backed by over 18 years of hands-on construction experience across residential, commercial, and specialised projects, we bring practical skill and considered design to the task of turning ideas into reality.`,
     'From building construction and swimming pools to P.O.P. ceilings, tiling, interlock paving, artwork design, imported stamped interlocks, and painting, every project is guided by a commitment to excellence, durability, and beauty.',
   ],
   mission: "Our mission is to build lasting relationships with our clients by consistently exceeding their expectations and delivering outstanding construction projects. We believe in the power of collaboration and innovation to bring our clients' visions to life.",
@@ -52,6 +52,11 @@ export const company = {
   serviceArea: 'Across Nigeria, including Lagos, Ibadan and Abuja.',
   serviceCities: ['Lagos', 'Ibadan', 'Abuja'],
   socialLinks: [TIKTOK_PROFILE],
+  // Opening hours, e.g. [['Mo-Fr', '08:00', '18:00'], ['Sa', '09:00', '15:00']]. Leave empty until the owner confirms them.
+  openingHours: [],
+  mapQuery: 'Lister Building, Ring Road, Ibadan, Oyo State, Nigeria',
+  logo: '/icon-512.png',
+  image: '/og.jpg',
   websiteUrl: 'https://elevenbsitesense.com',
   contactFormEndpoint: '/api/contact/', // Matches Vercel's canonical trailing-slash URL.
 }
@@ -96,6 +101,10 @@ export function getCompanySchema() {
     address: { '@type': 'PostalAddress', ...company.postalAddress },
     areaServed: [{ '@type': 'Country', name: 'Nigeria' }, ...company.serviceCities.map(name => ({ '@type': 'City', name }))],
     sameAs: company.socialLinks,
+    logo: company.websiteUrl + company.logo,
+    image: company.websiteUrl + company.image,
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`,
+    ...(company.openingHours.length ? { openingHoursSpecification: company.openingHours.map(([days, opens, closes]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens, closes })) } : {}),
     ...(company.websiteUrl ? { url: company.websiteUrl } : {}),
   }
 }

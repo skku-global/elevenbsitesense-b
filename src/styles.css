@@ -794,3 +794,22 @@ button.cutaway-marker { cursor: pointer; }
 .faq-item[open] summary::after { content: "\2212"; }
 .faq-item p { margin: 0 0 24px; max-width: 70ch; font-size: 15px; line-height: 1.9; color: #625e56; }
 .faq-empty button { padding: 0; border: 0; background: none; color: var(--home-bronze); text-decoration: underline; font: inherit; cursor: pointer; }
+
+/* About + privacy + map */
+.about-intro { max-width: 760px; }
+.about-intro p { margin-top: 14px; font-size: 1.06rem; line-height: 1.85; color: #4a463f; }
+.about-strengths { max-width: 760px; margin-top: 18px; }
+.company-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; margin-top: 22px; }
+.company-facts div { padding: 20px 22px; border: 1px solid #0a0a0b14; border-radius: 12px; background: #fffdf8; }
+.company-facts dt { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #876635; }
+.company-facts dd { margin: 8px 0 0; font-weight: 600; line-height: 1.6; color: #0A0A0B; }
+.legal-text { max-width: 760px; }
+.legal-text h2 { margin-top: 34px; font-size: 1.6rem; }
+.legal-text p, .legal-text li { margin-top: 12px; line-height: 1.85; color: #4a463f; }
+.legal-text a { color: #876635; }
+.legal-text ul { padding-left: 20px; }
+.contact-info .directions { margin-top: 22px; }
+.map-section { padding-block: 0 72px; }
+.map-section h2 { margin-bottom: 18px; }
+.map-frame { position: relative; aspect-ratio: 16 / 7; min-height: 320px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #e8eef0; }
+.map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

@@ -5,12 +5,12 @@ export const content = {
     // Layout examples supplied for the design, NOT verified company claims.
     // Replace these values with approved figures and remove the sample labels.
     "stats": {
-      "placeholder": true,
-      "note": "Layout placeholders · replace with verified figures",
+      "placeholder": false,
+      "note": "",
       "items": [
-        { "value": "10+", "label": "Years · sample" },
-        { "value": "8", "label": "Services · sample" },
-        { "value": "100%", "label": "Fixed price quotes · sample" }
+        { "value": "18+", "label": "Years in construction" },
+        { "value": "8", "label": "Services" },
+        { "value": "CAC", "label": "RC 7650068" }
       ]
     }
   },
@@ -24,7 +24,7 @@ export const content = {
         { "value": "50+", "label": "Projects · sample" },
         { "value": "12+", "label": "Pools built · sample" },
         { "value": "98%", "label": "Client satisfaction · sample" },
-        { "value": "10+", "label": "Years of team experience · sample" }
+        { "value": "18+", "label": "Years in construction" }
       ]
     },
     "testimonials": {

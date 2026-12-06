@@ -4,12 +4,14 @@ import { GalleryProvider } from './GalleryModal.jsx'
 import { Icon } from './Visuals.jsx'
 import { BRAND, LEGAL, RC, ADDR, EMAIL, PHONES, WA, POOL, OTHER, bySlug } from '../data/site.js'
 import { quotePath } from '../data/serviceOptions.js'
+import { TIKTOK_PROFILE } from '../data/tiktok.js'
 
 const NAV = [
   ['/', 'Home'],
   ['/swimming-pool-construction/', 'Swimming pools'],
   ['/services/', 'Other services'],
   ['/projects/', 'Projects'],
+  ['/about/', 'About'],
   ['/build-from-abroad/', 'Build from abroad'],
   ['/faq/', 'FAQ'],
   ['/contact/', 'Contact'],
@@ -120,7 +122,7 @@ export default function Layout() {
               <p>{LEGAL}<br />RC {RC}</p>
             </div>
             <div><h3>Swimming pools</h3><ul>{POOL.map((s) => <li key={s.slug}><Link to={`/${s.slug}/`}>{s.title}</Link></li>)}</ul></div>
-            <div><h3>Explore</h3><ul><li><Link to="/services/">Services</Link></li><li><Link to="/projects/">Projects</Link></li><li><Link to="/faq/">FAQ</Link></li><li><Link to="/build-from-abroad/">Build from abroad</Link></li><li><Link to="/contact/">Contact</Link></li></ul></div>
+            <div><h3>Explore</h3><ul><li><Link to="/about/">About us</Link></li><li><Link to="/services/">Services</Link></li><li><Link to="/projects/">Projects</Link></li><li><Link to="/faq/">FAQ</Link></li><li><Link to="/build-from-abroad/">Build from abroad</Link></li><li><Link to="/contact/">Contact</Link></li><li><Link to="/privacy-policy/">Privacy policy</Link></li></ul></div>
             <div><h3>Other services</h3><ul>{OTHER.map((s) => <li key={s.slug}><Link to={`/${s.slug}/`}>{s.title}</Link></li>)}</ul></div>
             <div>
               <h3>Contact</h3>
@@ -128,6 +130,7 @@ export default function Layout() {
                 {PHONES.map((p, i) => <li key={p.number}><a href={`tel:+${p.international}`}>{p.number}</a>{i === 0 && <> · <a href={`https://wa.me/${p.international}`}>WhatsApp</a></>}</li>)}
                 <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
                 <li>{ADDR}, Nigeria.</li>
+                <li><a href={TIKTOK_PROFILE} target="_blank" rel="noopener noreferrer">TikTok: @elevenbsitesense</a></li>
               </ul>
             </div>
           </div>

@@ -5,20 +5,16 @@ import BuildCutaway from '../components/BuildCutaway.jsx'
 import Slider from '../components/Slider.jsx'
 import { Seo, ServiceCard, Steps, Cta } from '../components/Parts.jsx'
 import { Icon, ProjectImage } from '../components/Visuals.jsx'
-import { BRAND, SITE, LEGAL, EMAIL, PHONES, MAIN, POOL, OTHER } from '../data/site.js'
+import { BRAND, MAIN, POOL, OTHER } from '../data/site.js'
 import { galleryFor } from '../components/GalleryData.js'
 import { content } from '../data/content.js'
-import { company } from '../data/company.js'
+import { getCompanySchema } from '../data/company.js'
 import abroadClient from '../assets/images/abroad/abroad-client.jpeg'
 
 const STAGES = [[0, 'Excavating the site'], [0.9, 'Pouring the footing'], [1.3, 'Raising the columns'], [2.6, 'Casting the slabs'], [3.4, 'Floors and paving'], [4.2, 'Ceilings and interiors'], [4.8, 'Painting'], [5.7, 'Handed over. Hover a service.']]
 const buildingServices = [MAIN, ...OTHER]
 
-const org = {
-  '@context': 'https://schema.org', '@type': 'GeneralContractor', name: BRAND, legalName: LEGAL, url: SITE,
-  telephone: PHONES[0].number, email: EMAIL, areaServed: 'Nigeria',
-  address: { '@type': 'PostalAddress', ...company.postalAddress },
-}
+const org = { ...getCompanySchema(), '@type': 'GeneralContractor', name: BRAND }
 
 export default function Home() {
   const [run, setRun] = useState(0)
@@ -67,10 +63,12 @@ export default function Home() {
           </div>
           <div className="home-hero-aside">
             <p className="home-intro-copy">{content.home.heroCopy}</p>
-            <div className="home-intro-stats" data-placeholder={stats.placeholder || undefined}>
-              <dl className="home-hero-stats">{stats.items.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
-              {stats.placeholder && <p className="home-stats-note">{stats.note}</p>}
-            </div>
+            {/* Shown only once the owner confirms real figures: set "placeholder": false in content.js. */}
+            {!stats.placeholder && (
+              <div className="home-intro-stats">
+                <dl className="home-hero-stats">{stats.items.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+              </div>
+            )}
             <a className="btn home-discover home-intro-button" href="#home-services">Discover more<Icon name="arrow" /></a>
           </div>
         </div>

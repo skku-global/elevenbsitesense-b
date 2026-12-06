@@ -9,6 +9,8 @@ import Abroad from './pages/Abroad.jsx'
 import Contact from './pages/Contact.jsx'
 import FAQ from './pages/FAQ.jsx'
 import Projects from './pages/Projects.jsx'
+import About from './pages/About.jsx'
+import Privacy from './pages/Privacy.jsx'
 import AdminPage from './admin/AdminPage.jsx'
 import { BRAND, services } from './data/site.js'
 import './styles.css'
@@ -43,6 +45,8 @@ function siteRoutes() {
           { path: 'contact', element: <Contact /> },
           { path: 'faq', element: <FAQ /> },
           { path: 'projects', element: <Projects /> },
+          { path: 'about', element: <About /> },
+          { path: 'privacy-policy', element: <Privacy /> },
           ...services.map((s) => ({ path: s.slug, element: <Service slug={s.slug} /> })),
         ],
       },
