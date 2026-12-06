@@ -99,7 +99,7 @@ export default function Contact() {
             ))}
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
             <li>{ADDR}</li>
-            {company.openingHours.length > 0 && <li>Open {company.openingHours.map(([d, o, c]) => `${d} ${o}–${c}`).join(' · ')}</li>}
+            {company.openingHours.length > 0 && <li>Open {company.openingHours.map((h) => `${h.label}, ${h.display}`).join(' · ')}</li>}
           </ul>
           <a className="btn o directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(company.mapQuery)}`} target="_blank" rel="noopener noreferrer">Get directions</a>
         </div>

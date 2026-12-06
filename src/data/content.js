@@ -8,7 +8,7 @@ export const content = {
       "placeholder": false,
       "note": "",
       "items": [
-        { "value": "18+", "label": "Years in construction" },
+        { "value": "28+", "label": "Years in construction" },
         { "value": "8", "label": "Services" },
         { "value": "CAC", "label": "RC 7650068" }
       ]
@@ -24,7 +24,7 @@ export const content = {
         { "value": "50+", "label": "Projects · sample" },
         { "value": "12+", "label": "Pools built · sample" },
         { "value": "98%", "label": "Client satisfaction · sample" },
-        { "value": "18+", "label": "Years in construction" }
+        { "value": "28+", "label": "Years in construction" }
       ]
     },
     "testimonials": {
